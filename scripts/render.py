@@ -279,11 +279,8 @@ def record(c: dict, d: dict, theme: str) -> tuple[str, str]:
     key, val = d["months"][pi]
     month = dt.datetime.strptime(key, "%Y-%m").strftime("%b %Y").upper()
     b.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3.2" fill="{c["accent"]}"/>')
-    b.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3.2" fill="none" '
-             f'stroke="{c["accent"]}" stroke-width="1" opacity="0.5">'
-             f'<animate attributeName="r" values="4;12;4" dur="4s" repeatCount="indefinite"/>'
-             f'<animate attributeName="opacity" values=".5;0;.5" dur="4s" '
-             f'repeatCount="indefinite"/></circle>')
+    b.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="7" fill="none" '
+             f'stroke="{c["accent"]}" stroke-width="1" opacity="0.28"/>')
     b.append(hairline(px + 7, py + 6, px + 26, py + 16, c["accent"], 1, 0.5, "2 3"))
     b.append(mono(px + 32, py + 16, "PEAK", 11.5, c["accent"], spacing=2.2))
     b.append(mono(px + 32, py + 34, f"{val} \u00b7 {month}", 12, c["ink"], spacing=1.2))
