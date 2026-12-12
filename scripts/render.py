@@ -300,7 +300,7 @@ MILESTONES = [
 
 
 def record(c: dict, d: dict, theme: str) -> tuple[str, str]:
-    H = 440
+    H = 456
     M = 56
     plot_top = 152
     axis = 262

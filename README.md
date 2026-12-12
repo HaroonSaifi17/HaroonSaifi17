@@ -14,24 +14,29 @@
 
 ## Work
 
-#### 01 · MeowFi
+### 01 · MeowFi
 Vault, pool and bribe surfaces for a live DeFi app on Monad. On-chain reads moved into tRPC procedures — sixteen vault getters per request instead of a client-side RPC fan-out.
+
 `2025` `DeFi` `tRPC` `Viem` — [case study](https://www.haroonsaifi.dev/case-studies/meowfi-dapp)
 
-#### 02 · PrepZone
+### 02 · PrepZone
 JEE/NEET exam engine built alone over eighteen months: exam-aware paper generation, deterministic +4/−1 scoring, per-subject analytics. 175 commits, two repos, real students.
+
 `2023–24` `Angular` `Express` `MongoDB` — [live](https://prepzone.haroonsaifi.dev) · [case study](https://www.haroonsaifi.dev/case-studies/prepzone-platform)
 
-#### 03 · ReqQuest
+### 03 · ReqQuest
 Browser API workbench for REST, GraphQL, WebSocket and SSE in one tabbed surface. tRPC and Supabase keep types intact from schema to UI.
+
 `2025` `Analog` `tRPC` `Postgres` — [live](https://reqquest.haroonsaifi.dev)
 
-#### 04 · ContextLens
+### 04 · ContextLens
 Runs every prompt three ways — no context, full context, retrieved context — then grounds the answer sentence by sentence, so a confident wrong answer can't pass for a right one.
+
 `2026` `SvelteKit` `Convex` `Groq` — [live](https://context-lens.haroonsaifi.dev)
 
-#### 05 · ShotRunner
+### 05 · ShotRunner
 Ten stages from topic to finished video: fork-join TTS and visual branches, word-level subtitles, OCR and watermark QC gates, multiprocessed FFmpeg render. 75 videos across 13 niches.
+
 `2026` `Python` `FFmpeg` `Playwright` — [live](https://shotrunner.haroonsaifi.dev)
 
 ## Stack
