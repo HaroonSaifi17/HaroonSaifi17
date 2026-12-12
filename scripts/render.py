@@ -40,7 +40,7 @@ THEMES = {
     "dark": {
         "paper": "#191917",
         "ink": "#f2efe6",
-        "soft": "#9d9787",
+        "soft": "#a9a395",
         "faint": "#6d685c",
         "rule": "#35332c",
         "accent": "#ff6a2b",
@@ -190,8 +190,8 @@ def cover(c: dict, d: dict, key: str) -> tuple[str, str]:
              f'repeatCount="indefinite"/></circle>')
     b.append(mono(M + 14, 44, "AVAILABLE FOR WORK", 11.5, c["ink"],
                   spacing=3.0, weight=500))
-    b.append(mono(M + 210, 44, "PRODUCT ENGINEER / FIELD NOTES 2021\u20132026",
-                  11.5, c["soft"], spacing=2.8))
+    b.append(mono(M + 210, 44, "FIELD NOTES 2021\u20132026", 11.5, c["soft"],
+                  spacing=2.8))
     b.append(mono(W - M, 44, f"DELHI, IN \u00b7 {d['last'][:7].upper()}",
                   11.5, c["soft"], anchor="end", spacing=2.6))
     b.append(rule(M, 60, W - M, c["rule"], 1))
@@ -206,16 +206,25 @@ def cover(c: dict, d: dict, key: str) -> tuple[str, str]:
 
     # --- deck ------------------------------------------------------------
     deck = [
-        "I learned to code in Termux on an Android phone,",
-        "before I owned a laptop. Now I build systems that",
-        "have to survive real users.",
+        ("Product engineer. ", "I learned to code in Termux on an"),
+        ("", "Android phone, before I owned a laptop. Now I build"),
+        ("", "systems that have to survive real users."),
     ]
-    for i, line in enumerate(deck):
-        b.append(text(M, 332 + i * 30, line, 21, c["soft"]))
+    for i, (kicker, line) in enumerate(deck):
+        y = 332 + i * 30
+        if kicker:
+            b.append(
+                f'<text x="{M}" y="{y}" font-family="DM Sans" font-size="21" '
+                f'font-weight="500" fill="{c["ink"]}">{esc(kicker)}'
+                f'<tspan fill="{c["soft"]}" font-weight="400">{esc(line)}</tspan>'
+                f"</text>"
+            )
+        else:
+            b.append(text(M, y, line, 21, c["soft"]))
 
     # --- terminal card ----------------------------------------------------
     cx0, cy0, cw, ch = 660, 286, W - M - 660, 168
-    card_bg = "#17160d" if key == "light" else "#100f0e"
+    card_bg = "#17160d" if key == "light" else "#0b0b0a"
     card_fg = "#efe9d8"
     card_dim = "#8d8674"
     b.append(f'<rect x="{cx0}" y="{cy0}" width="{cw}" height="{ch}" rx="8" '
@@ -247,7 +256,7 @@ def cover(c: dict, d: dict, key: str) -> tuple[str, str]:
     for i, (n, label) in enumerate(stats):
         x = M + i * col
         b.append(text(x, 490, n, 30, c["ink"], "Anton", 400, "start", 0.6))
-        b.append(mono(x, 508, label, 11, c["soft"], spacing=2.2))
+        b.append(mono(x, 508, label, 12, c["soft"], spacing=2.0))
         if i:
             b.append(hairline(x - 30, 466, x - 30, 512, c["rule"], 1))
 
@@ -342,7 +351,7 @@ def record(c: dict, d: dict, theme: str) -> tuple[str, str]:
 
     top_d = smooth(pts_top)
     ribbon = top_d + f" L{pts_top[-1][0]:.1f},{axis} L{pts_top[0][0]:.1f},{axis} Z"
-    b.append(f'<path d="{ribbon}" fill="{c["accent"]}" opacity="0.05"/>')
+    b.append(f'<path d="{ribbon}" fill="{c["accent"]}" opacity="0.065"/>')
     b.append(f'<path d="{top_d}" fill="none" stroke="{c["accent"]}" '
              f'stroke-width="1.9" stroke-linecap="round" opacity="0.95"/>')
     b.append(rule(M, axis, W - M, c["faint"], 1, 0.4))
@@ -356,10 +365,10 @@ def record(c: dict, d: dict, theme: str) -> tuple[str, str]:
         b.append(hairline(cx, axis + 3, cx, 318, c["accent"], 1, 0.45, "1 4"))
         b.append(f'<rect x="{cx - 2.5:.1f}" y="{axis - 2.5:.1f}" width="5" '
                  f'height="5" fill="{c["accent"]}"/>')
-        b.append(mono(cx, 334, name, 11, c["ink"], anchor="middle", spacing=1.8))
+        b.append(mono(cx, 334, name, 12, c["ink"], anchor="middle", spacing=1.8))
         b.append(mono(cx, 346,
                       dt.datetime.strptime(date, "%Y-%m").strftime("%b %Y").upper(),
-                      10, c["faint"], anchor="middle", spacing=1.8))
+                      11, c["faint"], anchor="middle", spacing=1.8))
 
     # --- peak callout ---------------------------------------------------------
     pi = max(range(n), key=lambda i: d["months"][i][1])
@@ -384,8 +393,8 @@ def record(c: dict, d: dict, theme: str) -> tuple[str, str]:
     # --- caption -----------------------------------------------------------------
     b.append(rule(M, 410, W - M, c["rule"], 1))
     b.append(mono(M, 431, "MONTHLY CONTRIBUTIONS \u00b7 SOURCE: GITHUB GRAPHQL \u00b7 "
-                          f"DRAWN {d['last'].upper()}", 10, c["faint"], spacing=2.0))
-    b.append(mono(W - M, 431, "NO THIRD-PARTY WIDGETS", 10, c["faint"],
+                          f"DRAWN {d['last'].upper()}", 11, c["faint"], spacing=1.8))
+    b.append(mono(W - M, 431, "NO THIRD-PARTY WIDGETS", 11, c["faint"],
                   anchor="end", spacing=2.0))
 
     return (
