@@ -5,6 +5,7 @@
 </picture>
 
 <picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/HaroonSaifi17/HaroonSaifi17/main/assets/record-dark.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HaroonSaifi17/HaroonSaifi17/main/assets/record-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/HaroonSaifi17/HaroonSaifi17/main/assets/record-light.svg">
   <img width="1200" alt="Chart: monthly contributions from 2022 to 2026 drawn as a waveform, with PrepZone, MeowFi and ShotRunner marked at the months they started. Peak month February 2024 with 74 contributions." src="https://raw.githubusercontent.com/HaroonSaifi17/HaroonSaifi17/main/assets/record-light.svg">
