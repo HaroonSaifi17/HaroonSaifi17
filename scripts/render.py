@@ -303,30 +303,123 @@ def record(c: dict, d: dict, theme: str) -> tuple[str, str]:
 
 
 # --------------------------------------------------------------------------
-# section nameplates: same typographic system as the cover, cheap to ship
+# work + bench, field notes: full plates, so the body speaks the cover's language
 # --------------------------------------------------------------------------
 
-SECTIONS = [
-    ("01", "WORK", "FIVE SYSTEMS \u00b7 FIVE DOMAINS"),
-    ("02", "BENCH", "WHAT THE WORK IS MADE WITH"),
-    ("03", "FIELD NOTES", "WRITING, 2022\u20142026"),
-    ("04", "ELSEWHERE", "ONE PAGE, SIX ADDRESSES"),
+WORK = [
+    ("2025", "MeowFi",
+     "Vault, pool and bribe surfaces for a live DeFi app on Monad.",
+     "case study"),
+    ("2023", "PrepZone",
+     "Exam-aware papers and +4/\u22121 scoring. 175 commits, real students.",
+     "prepzone.haroonsaifi.dev"),
+    ("2025", "ReqQuest",
+     "REST, GraphQL, WebSocket and SSE in one typed workbench.",
+     "reqquest.haroonsaifi.dev"),
+    ("2026", "ContextLens",
+     "Every prompt run three ways, then grounded sentence by sentence.",
+     "context-lens.haroonsaifi.dev"),
+    ("2026", "ShotRunner",
+     "Ten stages from topic to video. 75 videos across 13 niches.",
+     "shotrunner.haroonsaifi.dev"),
+]
+
+NOTES = [
+    ("2026-05", "Stop suffocating your AI agents: the context overload trap"),
+    ("2026-05", "I wrote code by hand. Then AI got too good to ignore."),
+    ("2026-01", "How I learned coding: from an Android phone to an internship"),
+    ("2025-07", "Cursor is cool, but I\u2019m sticking with Neovim"),
+]
+
+BENCH = [
+    ("language", "TypeScript \u00b7 Python \u00b7 Go \u00b7 Rust \u00b7 Solidity",
+     "data", "Postgres \u00b7 MongoDB \u00b7 Redis \u00b7 Convex"),
+    ("surface", "React \u00b7 Angular \u00b7 SvelteKit \u00b7 Astro",
+     "chain", "Viem \u00b7 Wagmi \u00b7 Ethers \u00b7 Balancer V3"),
+    ("server", "Node \u00b7 tRPC \u00b7 FastAPI \u00b7 Django \u00b7 Hono",
+     "machine", "Arch Linux \u00b7 Neovim \u00b7 Docker \u00b7 Nginx"),
 ]
 
 
-def nameplate(c: dict, d: dict, theme: str, idx: str, title: str, sub: str) -> tuple:
-    H = 100
+def plate_header(c: dict, idx: str, title: str, sub: str) -> list[str]:
     M = 56
-    b = [
-        text(M, 60, idx, 13, c["accent"], SYS_MONO, 500, "start", 2.4),
+    return [
+        mono(M, 60, idx, 13, c["accent"], spacing=2.4),
         text(M + 46, 70, title, 56, c["ink"], "Anton", 400, "start", 1.0),
-        text(W - M, 58, sub, 11.5, c["soft"], SYS_MONO, 400, "end", 2.4),
+        mono(W - M, 58, sub, 11.5, c["soft"], anchor="end", spacing=2.4),
         rule(M, 86, W - M, c["rule"], 1),
     ]
+
+
+def work_plate(c: dict, d: dict, theme: str) -> tuple[str, str]:
+    H = 806
+    M = 56
+    M_ = M
+    b: list[str] = [f'<rect width="{W}" height="{H}" fill="{c["paper"]}"/>',
+                    paper_noise(c, H)]
+    b += plate_header(c, "01", "WORK", "FIVE SYSTEMS \u00b7 FIVE DOMAINS")
+
+    top, pitch = 132, 98
+    for i, (year, name, blurb, host) in enumerate(WORK):
+        y = top + i * pitch
+        if i:
+            b.append(rule(M_, y - 20, W - M_, c["rule"], 1, 0.8))
+        b.append(mono(M_, y + 24, year, 12.5, c["faint"], spacing=1.6))
+        b.append(text(M_ + 78, y + 30, name, 36, c["ink"], "Anton", 400,
+                      "start", 0.4))
+        b.append(text(M_ + 342, y + 26, blurb, 16, c["soft"]))
+        b.append(mono(W - M_, y + 26, host, 12, c["faint"], anchor="end",
+                      spacing=0.8))
+
+    bench_y = top + len(WORK) * pitch + 8
+    b.append(rule(M_, bench_y, W - M_, c["rule"], 1))
+    b.append(mono(M_, bench_y + 34, "BENCH", 12.5, c["faint"], spacing=2.6))
+    col2 = M_ + 620
+    for i, (k1, v1, k2, v2) in enumerate(BENCH):
+        y = bench_y + 34 + i * 27
+        b.append(mono(M_ + 94, y, k1, 12, c["faint"], spacing=1.0))
+        b.append(mono(M_ + 194, y, v1, 12.5, c["soft"], spacing=0.4))
+        b.append(mono(col2, y, k2, 12, c["faint"], spacing=1.0))
+        b.append(mono(col2 + 96, y, v2, 12.5, c["soft"], spacing=0.4))
+
     return (
-        f'sec-{title.lower().replace(" ", "-")}-{theme}.svg',
-        svg(H, "".join(b), f"Section {idx} \u2014 {title.title()}", sub,
-            css=ANTON_ONLY),
+        f"work-{theme}.svg",
+        svg(H, "".join(b),
+            "Work and bench",
+            "Five systems: MeowFi, PrepZone, ReqQuest, ContextLens, ShotRunner, "
+            "with the languages, surfaces, servers, data, chain and machine "
+            "tooling they are built with."),
+    )
+
+
+def notes_plate(c: dict, d: dict, theme: str) -> tuple[str, str]:
+    H = 600
+    M = 56
+    b: list[str] = [f'<rect width="{W}" height="{H}" fill="{c["paper"]}"/>',
+                    paper_noise(c, H)]
+    b += plate_header(c, "02", "FIELD NOTES", "WRITING, 2022\u20142026")
+
+    top, pitch = 138, 84
+    for i, (date, title) in enumerate(NOTES):
+        y = top + i * pitch
+        if i:
+            b.append(rule(M, y - 20, W - M, c["rule"], 1, 0.8))
+        b.append(mono(M, y + 24, date, 12.5, c["faint"], spacing=1.6))
+        b.append(text(M + 120, y + 28, title, 23, c["ink"]))
+
+    b.append(rule(M, 502, W - M, c["rule"], 1))
+    b.append(mono(M, 534, "COVER: A CYCLES RENDER, PRESSED FROM 60 MONTHS OF DATA.",
+                  12, c["faint"], spacing=1.4))
+    b.append(mono(M, 558, "CHART + PLATES: SVG BY SCRIPTS/RENDER.PY. SET IN ANTON, "
+                          "DM SANS AND JETBRAINS MONO. NO WIDGETS.",
+                  12, c["faint"], spacing=1.4))
+
+    return (
+        f"notes-{theme}.svg",
+        svg(H, "".join(b), "Field notes and colophon",
+            "Four posts: the AI context overload trap, writing code by hand "
+            "then with AI, learning to code on an Android phone, and Neovim. "
+            "Set in Anton, DM Sans and JetBrains Mono; no badges or widgets."),
     )
 
 
@@ -341,8 +434,8 @@ def main() -> int:
             name, out = fn(c, d, key)
             (ASSETS / name).write_text(out)
             print(f"{name:18s} {len(out) / 1024:7.1f} KB")
-        for idx, title, sub in SECTIONS:
-            name, out = nameplate(c, d, key, idx, title, sub)
+        for fn in (work_plate, notes_plate):
+            name, out = fn(c, d, key)
             (ASSETS / name).write_text(out)
             print(f"{name:18s} {len(out) / 1024:7.1f} KB")
     return 0
