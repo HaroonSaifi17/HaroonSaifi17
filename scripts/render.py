@@ -66,6 +66,9 @@ FONT_CSS = "".join(
     ]
 )
 
+ANTON_ONLY = font_face("Anton", "Anton-400.woff2", "400")
+SYS_MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+
 # --------------------------------------------------------------------------
 # data
 # --------------------------------------------------------------------------
@@ -115,12 +118,12 @@ def esc(s: str) -> str:
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def svg(height: int, body: str, title: str, desc: str) -> str:
+def svg(height: int, body: str, title: str, desc: str, css: str = FONT_CSS) -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" '
         f'viewBox="0 0 {W} {height}" role="img" aria-labelledby="t d">'
         f"<title id=\"t\">{esc(title)}</title><desc id=\"d\">{esc(desc)}</desc>"
-        f"<style>{FONT_CSS}</style>"
+        f"<style>{css}</style>"
         f"{body}</svg>"
     )
 
@@ -407,6 +410,36 @@ def record(c: dict, d: dict, theme: str) -> tuple[str, str]:
     )
 
 
+
+
+# --------------------------------------------------------------------------
+# section nameplates: same typographic system as the cover, cheap to ship
+# --------------------------------------------------------------------------
+
+SECTIONS = [
+    ("01", "WORK", "FIVE SYSTEMS \u00b7 FIVE DOMAINS"),
+    ("02", "BENCH", "WHAT THE WORK IS MADE WITH"),
+    ("03", "FIELD NOTES", "WRITING, 2022\u20142026"),
+    ("04", "ELSEWHERE", "ONE PAGE, SIX ADDRESSES"),
+]
+
+
+def nameplate(c: dict, d: dict, theme: str, idx: str, title: str, sub: str) -> tuple:
+    H = 100
+    M = 56
+    b = [
+        text(M, 60, idx, 13, c["accent"], SYS_MONO, 500, "start", 2.4),
+        text(M + 46, 70, title, 56, c["ink"], "Anton", 400, "start", 1.0),
+        text(W - M, 58, sub, 11.5, c["soft"], SYS_MONO, 400, "end", 2.4),
+        rule(M, 86, W - M, c["rule"], 1),
+    ]
+    return (
+        f'sec-{title.lower().replace(" ", "-")}-{theme}.svg',
+        svg(H, "".join(b), f"Section {idx} \u2014 {title.title()}", sub,
+            css=ANTON_ONLY),
+    )
+
+
 # --------------------------------------------------------------------------
 
 
@@ -416,6 +449,10 @@ def main() -> int:
     for key, c in THEMES.items():
         for fn in (cover, record):
             name, out = fn(c, d, key)
+            (ASSETS / name).write_text(out)
+            print(f"{name:18s} {len(out) / 1024:7.1f} KB")
+        for idx, title, sub in SECTIONS:
+            name, out = nameplate(c, d, key, idx, title, sub)
             (ASSETS / name).write_text(out)
             print(f"{name:18s} {len(out) / 1024:7.1f} KB")
     return 0
