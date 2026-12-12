@@ -1,66 +1,48 @@
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=210&color=0:0f172a,45:0ea5e9,100:22c55e&text=Mohd%20Haroon&fontSize=52&fontColor=f8fafc&fontAlignY=38&desc=Full%20Stack%20Developer&descSize=19&descAlignY=58" alt="header" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/cover-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/cover-light.svg">
+  <img width="1200" alt="Mohd Haroon — product engineer. Masthead with a terminal card and a strip of real numbers: 1,205 contributions, 453 active days, 46 public repos, first commit 2021." src="assets/cover-light.svg">
+</picture>
 
-<p align="center">
-  Building production-grade fintech and EdTech products with TypeScript, React/Angular, Node.js, and tRPC.
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/record-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/record-light.svg">
+  <img width="1200" alt="Chart: monthly contributions from 2022 to 2026 as a waveform, with PrepZone, MeowFi and ShotRunner marked at the months they started. Peak month February 2024 with 74 contributions." src="assets/record-light.svg">
+</picture>
 
-<p align="center">
-  <a href="mailto:haroondev2@gmail.com">Email</a> •
-  <a href="https://linkedin.com/in/haroonsaifi17">LinkedIn</a> •
-  <a href="https://github.com/HaroonSaifi17">GitHub</a> •
-  <a href="https://x.com/HaroonSaifi17_">X</a> •
-  <a href="https://leetcode.com/u/HaroonSaifi17/">LeetCode</a>
-</p>
+## Selected work
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Open%20to-Full%20Stack%20Roles-16a34a?style=flat-square" alt="Open to full stack roles" />
-  <img src="https://img.shields.io/badge/Location-India-1d4ed8?style=flat-square" alt="Location India" />
-  <img src="https://komarev.com/ghpvc/?username=HaroonSaifi17&label=Profile%20Views&color=0e7490&style=flat-square" alt="Profile views" />
-</p>
+|  | Work | What it is |
+|:--|:--|:--|
+| 01 | **[MeowFi](https://www.haroonsaifi.dev/case-studies/meowfi-dapp)**<br>`DeFi · Monad · 2025` | Vault, pool and bribe surfaces for a live DeFi app. Moved on-chain reads into tRPC procedures — sixteen vault getters per request instead of a client-side RPC fan-out — and rebuilt multi-step wallet flows as `ResultAsync` pipelines with explicit approval, execution and failure stages. |
+| 02 | **[PrepZone](https://prepzone.haroonsaifi.dev)**<br>`EdTech · live` | JEE/NEET exam engine, built alone across 18 months. Exam-aware paper generation by subject and difficulty, deterministic +4/−1 scoring, per-subject analytics. 175 commits, two repos, real students. |
+| 03 | **[ReqQuest](https://reqquest.haroonsaifi.dev)**<br>`DevTools · live` | Browser API workbench for REST, GraphQL, WebSocket and SSE in one tabbed surface. tRPC and Supabase keep types intact from schema to UI; no desktop client's memory bill. |
+| 04 | **[ContextLens](https://context-lens.haroonsaifi.dev)**<br>`LLM evaluation · live` | Runs every prompt three ways — no context, full context, retrieved context — then grounds the answer sentence by sentence, so a confident wrong answer can't pass for a right one. |
+| 05 | **[ShotRunner](https://shotrunner.haroonsaifi.dev)**<br>`Media pipeline · live` | Ten stages from topic to finished video: fork-join TTS and visual branches, word-level subtitles, OCR and watermark QC gates, multiprocessed FFmpeg render. 75 videos across 13 niches. |
 
-## About
+## Stack
 
-- Full Stack Developer with hands-on product experience in DeFi and EdTech.
-- Built scalable modules at MeowFi, including liquidity and bribe vault workflows.
-- Strong in type-safe systems: TypeScript, tRPC, modular frontend and backend architecture.
-- Focused on clean code, strong DX, and shipping fast without quality trade-offs.
+```
+~/stack
+├── language   TypeScript · Python · Go · Rust · Solidity
+├── surface    React · Angular · SvelteKit · Astro
+├── server     Node · tRPC · FastAPI · Django · Hono
+├── data       Postgres · MongoDB · Redis · Convex
+├── chain      Viem · Wagmi · Ethers · Balancer V3
+└── machine    Arch Linux · Neovim · Docker · Nginx
+```
 
-## Tech
+## Field notes
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=typescript,javascript,react,nextjs,angular,astro,nodejs,express,mongodb,mysql,supabase,tailwind,docker,aws,solidity,git,linux,neovim,figma,postman&perline=10" alt="Tech stack" />
-</p>
+- `2026-05` **[Stop suffocating your AI agents: the context overload trap](https://www.haroonsaifi.dev/blog/you-are-using-ai-agents-wrong)**
+- `2026-05` **[I wrote code by hand. Then AI got too good to ignore.](https://www.haroonsaifi.dev/blog/i-wrote-code-by-hand-then-ai-got-too-good-to-ignore)**
+- `2026-01` **[How I learned coding: from an Android phone to an internship](https://www.haroonsaifi.dev/blog/how-i-start-my-journey)**
+- `2025-07` **[Cursor is cool, but I'm sticking with Neovim](https://www.haroonsaifi.dev/blog/my-neovim-journey)**
 
-## Selected Projects
+## Elsewhere
 
-- **MeowFi** - DeFi app with pools, bribe vaults, and type-safe API contracts.
-  - Live: [app.meowfi.xyz](https://app.meowfi.xyz)
-- **PrepZone** - Assessment platform with 700+ questions, admin workflows, and analytics.
-  - Live: [prep-zone.vercel.app](https://prep-zone.vercel.app/) | [Frontend](https://github.com/HaroonSaifi17/PrepZone) | [Backend](https://github.com/HaroonSaifi17/PrepZoneApi)
-- **ReqQuest** - Browser API client for REST testing and response inspection.
-  - Live: [reqquest-ten.vercel.app](https://reqquest-ten.vercel.app)
-- **Sorting Visualizer** - Interactive visualization of core sorting algorithms.
-  - Live: [sorting-visualizer-sandy-eight.vercel.app](https://sorting-visualizer-sandy-eight.vercel.app)
+[haroonsaifi.dev](https://www.haroonsaifi.dev) · [cv](./about/resume.md) · [linkedin](https://linkedin.com/in/haroonsaifi17) · [x](https://x.com/HaroonSaifi17_) · [leetcode](https://leetcode.com/u/HaroonSaifi17/) · [haroondev2@gmail.com](mailto:haroondev2@gmail.com)
 
-## GitHub
+---
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=HaroonSaifi17&show_icons=true&include_all_commits=true&count_private=true&hide_border=true&theme=transparent" height="165" alt="GitHub stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=HaroonSaifi17&layout=compact&langs_count=8&hide_border=true&theme=transparent" height="165" alt="Top languages" />
-</p>
-
-## Fun
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/platane/platane/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/platane/platane/output/github-contribution-grid-snake.svg" />
-    <img alt="GitHub contribution snake" src="https://raw.githubusercontent.com/platane/platane/output/github-contribution-grid-snake.svg" />
-  </picture>
-</p>
-
-## Resume
-
-- Detailed resume: [about/resume.md](./about/resume.md)
+> **Colophon.** Set in Anton, DM Sans and JetBrains Mono. The cover and the record are drawn from 1,205 real contribution events by `scripts/render.py` — no badges, no generator, no widgets. The chart is honest: the flat stretches are in it too.
