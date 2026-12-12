@@ -1,6 +1,6 @@
 # Mohd Haroon
 
-Full Stack Developer
+Product Engineer
 
 - Phone: +91 9818687175
 - Email: [haroondev2@gmail.com](mailto:haroondev2@gmail.com)
@@ -10,7 +10,7 @@ Full Stack Developer
 
 ## Profile
 
-Full Stack Developer focused on building production-grade web applications across fintech and EdTech. Strong in TypeScript-first architecture, scalable frontend systems, typed APIs, and developer tooling that improves shipping speed without compromising quality.
+Product engineer who takes ambiguous problems end to end: typed APIs, durable backends, and interfaces that hold up under real users. Strong in TypeScript-first architecture across fintech and EdTech, with a bias for shipping and a habit of measuring what shipped.
 
 ## Experience
 
@@ -35,7 +35,7 @@ Remote | 2023 - Present
 
 ### MeowFi DApp
 
-- Live: [app.meowfi.xyz](https://app.meowfi.xyz)
+- Case study: [haroonsaifi.dev/case-studies/meowfi-dapp](https://www.haroonsaifi.dev/case-studies/meowfi-dapp)
 - Stack: React, Node.js, tRPC, Viem, Wagmi, Ethers.js, MongoDB
 - Highlights:
   - Built full-stack DeFi features for vaults, pools, and swaps with typed API contracts.
