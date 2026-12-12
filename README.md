@@ -12,7 +12,7 @@
 
 ## Selected work
 
-|  | Work | What it is |
+| № | Work | What it is |
 |:--|:--|:--|
 | 01 | **[MeowFi](https://www.haroonsaifi.dev/case-studies/meowfi-dapp)**<br>`DeFi · Monad · 2025` | Vault, pool and bribe surfaces for a live DeFi app. Moved on-chain reads into tRPC procedures — sixteen vault getters per request instead of a client-side RPC fan-out — and rebuilt multi-step wallet flows as `ResultAsync` pipelines with explicit approval, execution and failure stages. |
 | 02 | **[PrepZone](https://prepzone.haroonsaifi.dev)**<br>`EdTech · live` | JEE/NEET exam engine, built alone across 18 months. Exam-aware paper generation by subject and difficulty, deterministic +4/−1 scoring, per-subject analytics. 175 commits, two repos, real students. |

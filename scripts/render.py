@@ -172,7 +172,7 @@ def paper_noise(c: dict, height: int) -> str:
 
 
 def cover(c: dict, d: dict, key: str) -> tuple[str, str]:
-    H = 522
+    H = 528
     M = 56
     b: list[str] = []
 
@@ -188,12 +188,12 @@ def cover(c: dict, d: dict, key: str) -> tuple[str, str]:
     b.append(f'<circle cx="{M + 3}" cy="40" r="3.4" fill="{c["good"]}">'
              f'<animate attributeName="opacity" values="1;.3;1" dur="3.6s" '
              f'repeatCount="indefinite"/></circle>')
-    b.append(mono(M + 14, 44, "AVAILABLE FOR WORK", 10, c["ink"],
+    b.append(mono(M + 14, 44, "AVAILABLE FOR WORK", 11.5, c["ink"],
                   spacing=3.0, weight=500))
     b.append(mono(M + 210, 44, "PRODUCT ENGINEER / FIELD NOTES 2021\u20132026",
-                  10, c["soft"], spacing=2.8))
+                  11.5, c["soft"], spacing=2.8))
     b.append(mono(W - M, 44, f"DELHI, IN \u00b7 {d['last'][:7].upper()}",
-                  10, c["soft"], anchor="end", spacing=2.6))
+                  11.5, c["soft"], anchor="end", spacing=2.6))
     b.append(rule(M, 60, W - M, c["rule"], 1))
 
     # --- the name -------------------------------------------------------
@@ -211,18 +211,18 @@ def cover(c: dict, d: dict, key: str) -> tuple[str, str]:
         "have to survive real users.",
     ]
     for i, line in enumerate(deck):
-        b.append(text(M, 330 + i * 27, line, 18.5, c["soft"]))
+        b.append(text(M, 332 + i * 30, line, 21, c["soft"]))
 
     # --- terminal card ----------------------------------------------------
-    cx0, cy0, cw, ch = 700, 300, W - M - 700, 150
+    cx0, cy0, cw, ch = 660, 286, W - M - 660, 168
     card_bg = "#17160d" if key == "light" else "#100f0e"
     card_fg = "#efe9d8"
     card_dim = "#8d8674"
     b.append(f'<rect x="{cx0}" y="{cy0}" width="{cw}" height="{ch}" rx="8" '
              f'fill="{card_bg}" stroke="{c["rule"]}" stroke-width="1"/>')
-    b.append(mono(cx0 + 18, cy0 + 24, "TERMUX \u2014 80\u00d724", 9.5, card_dim,
+    b.append(mono(cx0 + 18, cy0 + 24, "TERMUX \u2014 80\u00d724", 11, card_dim,
                   spacing=2.0))
-    b.append(mono(cx0 + cw - 18, cy0 + 24, "bash", 9.5, card_dim,
+    b.append(mono(cx0 + cw - 18, cy0 + 24, "bash", 11, card_dim,
                   anchor="end", spacing=2.0))
     b.append(hairline(cx0 + 1, cy0 + 36, cx0 + cw - 1, cy0 + 36,
                       "#3a352a" if key == "light" else "#2b2924", 1))
@@ -233,7 +233,7 @@ def cover(c: dict, d: dict, key: str) -> tuple[str, str]:
         (f"{d['span']}y \u00b7 {d['total']:,} commits \u00b7 open to work", card_fg, 3),
     ]
     for txt, col, i in lines:
-        b.append(mono(cx0 + 18, cy0 + 66 + i * 25, txt, 12, col, spacing=0.2))
+        b.append(mono(cx0 + 18, cy0 + 64 + i * 27, txt, 14, col, spacing=0.1))
 
     # --- stats strip ------------------------------------------------------
     b.append(rule(M, 456, W - M, c["rule"], 1))
@@ -246,10 +246,10 @@ def cover(c: dict, d: dict, key: str) -> tuple[str, str]:
     col = (W - 2 * M) / len(stats)
     for i, (n, label) in enumerate(stats):
         x = M + i * col
-        b.append(text(x, 488, n, 24, c["ink"], "Anton", 400, "start", 0.6))
-        b.append(mono(x, 502, label, 9, c["soft"], spacing=2.4))
+        b.append(text(x, 490, n, 30, c["ink"], "Anton", 400, "start", 0.6))
+        b.append(mono(x, 508, label, 11, c["soft"], spacing=2.2))
         if i:
-            b.append(hairline(x - 30, 468, x - 30, 504, c["rule"], 1))
+            b.append(hairline(x - 30, 466, x - 30, 512, c["rule"], 1))
 
     return (
         f"cover-{key}.svg",
@@ -307,26 +307,26 @@ def record(c: dict, d: dict, theme: str) -> tuple[str, str]:
     b.append(paper_noise(c, H))
 
     # --- header -----------------------------------------------------------
-    b.append(f'<rect x="{M}" y="39" width="9" height="9" fill="{c["accent"]}"/>')
+    b.append(f'<rect x="{M}" y="38" width="10" height="10" fill="{c["accent"]}"/>')
     b.append(mono(M + 19, 48, f"FIG. 01 \u00b7 THE RECORD \u00b7 "
-                  f"{d['n_months']} MONTHS, ONE BAR EACH", 10, c["soft"],
+                  f"{d['n_months']} MONTHS, ONE BAR EACH", 11.5, c["soft"],
                   spacing=2.6))
-    b.append(text(W - M, 54, f"{d['total']:,}", 32, c["ink"], "Anton", 400, "end", 0.4))
+    b.append(text(W - M, 56, f"{d['total']:,}", 36, c["ink"], "Anton", 400, "end", 0.4))
     b.append(mono(W - M, 71, "CONTRIBUTIONS SINCE "
-                  + d["first"][:7].replace("-", "/"), 9, c["soft"],
+                  + d["first"][:7].replace("-", "/"), 10.5, c["soft"],
                   anchor="end", spacing=2.4))
     b.append(rule(M, 86, W - M, c["rule"], 1))
 
-    b.append(text(M, 118, "One bar per month since the first commit. "
-                          "The quiet stretches are real too.", 17, c["soft"]))
+    b.append(text(M, 120, "One bar per month since the first commit. "
+                          "The quiet stretches are real too.", 19, c["soft"]))
 
     # --- year ticks --------------------------------------------------------
     for i, (key, _) in enumerate(d["months"]):
         if key.endswith("-01") and key != d["months"][0][0]:
             x = M + i * step
             b.append(hairline(x, plot_top - 6, x, axis + amp + 18, c["rule"], 1, 0.7))
-            b.append(mono(x + 4, axis + amp + 38, key[:4], 10.5, c["soft"], spacing=1.8))
-    b.append(mono(M + 2, axis + amp + 38, d["months"][0][0][:4], 10.5, c["soft"],
+            b.append(mono(x + 4, axis + amp + 38, key[:4], 12, c["soft"], spacing=1.8))
+    b.append(mono(M + 2, axis + amp + 38, d["months"][0][0][:4], 12, c["soft"],
                   spacing=1.8))
 
     # --- bars and envelope --------------------------------------------------
@@ -356,10 +356,10 @@ def record(c: dict, d: dict, theme: str) -> tuple[str, str]:
         b.append(hairline(cx, axis + 3, cx, 318, c["accent"], 1, 0.45, "1 4"))
         b.append(f'<rect x="{cx - 2.5:.1f}" y="{axis - 2.5:.1f}" width="5" '
                  f'height="5" fill="{c["accent"]}"/>')
-        b.append(mono(cx, 332, name, 9.5, c["ink"], anchor="middle", spacing=1.8))
+        b.append(mono(cx, 334, name, 11, c["ink"], anchor="middle", spacing=1.8))
         b.append(mono(cx, 346,
                       dt.datetime.strptime(date, "%Y-%m").strftime("%b %Y").upper(),
-                      8.5, c["faint"], anchor="middle", spacing=1.8))
+                      10, c["faint"], anchor="middle", spacing=1.8))
 
     # --- peak callout ---------------------------------------------------------
     pi = max(range(n), key=lambda i: d["months"][i][1])
@@ -373,19 +373,19 @@ def record(c: dict, d: dict, theme: str) -> tuple[str, str]:
              f'<animate attributeName="opacity" values=".5;0;.5" dur="4s" '
              f'repeatCount="indefinite"/></circle>')
     b.append(hairline(px + 7, py + 6, px + 26, py + 16, c["accent"], 1, 0.5, "2 3"))
-    b.append(mono(px + 32, py + 15, "PEAK", 9, c["accent"], spacing=2.2))
-    b.append(mono(px + 32, py + 30, f"{val} \u00b7 {month}", 10.5, c["ink"], spacing=1.2))
+    b.append(mono(px + 32, py + 16, "PEAK", 10.5, c["accent"], spacing=2.2))
+    b.append(mono(px + 32, py + 34, f"{val} \u00b7 {month}", 12, c["ink"], spacing=1.2))
 
     # --- closing dot ------------------------------------------------------------
     lx, ly = pts_top[-1]
     b.append(f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="3" fill="{c["ink"]}"/>')
-    b.append(mono(lx, ly + 22, "NOW", 9.5, c["ink"], anchor="end", spacing=2.0))
+    b.append(mono(lx, ly + 24, "NOW", 11, c["ink"], anchor="end", spacing=2.0))
 
     # --- caption -----------------------------------------------------------------
     b.append(rule(M, 410, W - M, c["rule"], 1))
     b.append(mono(M, 431, "MONTHLY CONTRIBUTIONS \u00b7 SOURCE: GITHUB GRAPHQL \u00b7 "
-                          f"DRAWN {d['last'].upper()}", 9, c["faint"], spacing=2.0))
-    b.append(mono(W - M, 431, "NO THIRD-PARTY WIDGETS", 9, c["faint"],
+                          f"DRAWN {d['last'].upper()}", 10, c["faint"], spacing=2.0))
+    b.append(mono(W - M, 431, "NO THIRD-PARTY WIDGETS", 10, c["faint"],
                   anchor="end", spacing=2.0))
 
     return (
