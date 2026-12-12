@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HaroonSaifi17/HaroonSaifi17/main/assets/cover-dark.webp">
-  <img width="1200" alt="Cover: a black vinyl record, its grooves cut from 60 months of contributions, beside the line “Hand me the ambiguous problem.” Set in Anton and JetBrains Mono. Label reads Mohd Haroon, 2021—2026. Footer: 1,205 contributions, open to work." src="https://raw.githubusercontent.com/HaroonSaifi17/HaroonSaifi17/main/assets/cover-light.webp">
+  <img width="1200" alt="Cover: a vinyl record, its grooves cut from 60 months of contributions, beside the line “Hand me the ambiguous problem.” Set in Anton and JetBrains Mono. Label reads Mohd Haroon, 2021—2026. Footer: Delhi, open to work." src="https://raw.githubusercontent.com/HaroonSaifi17/HaroonSaifi17/main/assets/cover-light.webp">
 </picture>
 
 <picture>
@@ -58,4 +58,4 @@
 
 [haroonsaifi.dev](https://www.haroonsaifi.dev) · [email](mailto:haroondev2@gmail.com) · [cv](./about/resume.md) · [linkedin](https://linkedin.com/in/haroonsaifi17) · [x](https://x.com/HaroonSaifi17_) · [leetcode](https://leetcode.com/u/HaroonSaifi17/)
 
-> **Colophon.** Set in Anton, DM Sans and JetBrains Mono. The cover is a Cycles render: a record pressed from the same 60 months of data, then composited with type in Chromium. The record below and the four section plates are drawn as SVG by `scripts/render.py`. No badges, no generator, no widgets — and the flat stretches are in the chart too.
+> **Colophon.** Set in Anton, DM Sans and JetBrains Mono. The cover is a Cycles render: a record pressed from the same 60 months of data, then composited with type in Chromium. The chart and the four section plates below are drawn as SVG by `scripts/render.py`. No badges, no generator, no widgets — and the flat stretches are in the chart too.
