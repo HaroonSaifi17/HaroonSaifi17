@@ -393,7 +393,7 @@ def work_plate(c: dict, d: dict, theme: str) -> tuple[str, str]:
 
 
 def notes_plate(c: dict, d: dict, theme: str) -> tuple[str, str]:
-    H = 600
+    H = 532
     M = 56
     b: list[str] = [f'<rect width="{W}" height="{H}" fill="{c["paper"]}"/>',
                     paper_noise(c, H)]
@@ -407,10 +407,10 @@ def notes_plate(c: dict, d: dict, theme: str) -> tuple[str, str]:
         b.append(mono(M, y + 24, date, 12.5, c["faint"], spacing=1.6))
         b.append(text(M + 120, y + 28, title, 23, c["ink"]))
 
-    b.append(rule(M, 502, W - M, c["rule"], 1))
-    b.append(mono(M, 534, "COVER: A CYCLES RENDER, PRESSED FROM 60 MONTHS OF DATA.",
+    b.append(rule(M, 452, W - M, c["rule"], 1))
+    b.append(mono(M, 484, "COVER: A CYCLES RENDER, PRESSED FROM 60 MONTHS OF DATA.",
                   12, c["faint"], spacing=1.4))
-    b.append(mono(M, 558, "CHART + PLATES: SVG BY SCRIPTS/RENDER.PY. SET IN ANTON, "
+    b.append(mono(M, 508, "CHART + PLATES: SVG BY SCRIPTS/RENDER.PY. SET IN ANTON, "
                           "DM SANS AND JETBRAINS MONO. NO WIDGETS.",
                   12, c["faint"], spacing=1.4))
 

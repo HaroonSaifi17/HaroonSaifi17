@@ -11,8 +11,6 @@
   <img width="1200" alt="Chart: monthly contributions from 2022 to 2026 drawn as a waveform, with PrepZone, MeowFi and ShotRunner marked at the months they started. Peak month February 2024, 74 contributions." src="https://raw.githubusercontent.com/HaroonSaifi17/HaroonSaifi17/main/assets/record-light.svg">
 </picture>
 
-> I'm not a React developer or an Angular developer. I'm the one you hand the ambiguous problem to — and get back a system that holds.
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HaroonSaifi17/HaroonSaifi17/main/assets/work-dark.svg">
   <img width="1200" alt="Index plate: five systems — MeowFi, PrepZone, ReqQuest, ContextLens, ShotRunner — with a one-line description, year and address for each, and the bench of languages, surfaces, servers, data stores, chain tooling and machine setup." src="https://raw.githubusercontent.com/HaroonSaifi17/HaroonSaifi17/main/assets/work-light.svg">
