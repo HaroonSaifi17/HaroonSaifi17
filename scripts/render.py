@@ -174,106 +174,6 @@ def paper_noise(c: dict, height: int) -> str:
 # --------------------------------------------------------------------------
 
 
-def cover(c: dict, d: dict, key: str) -> tuple[str, str]:
-    H = 528
-    M = 56
-    b: list[str] = []
-
-    b.append(f'<rect width="{W}" height="{H}" fill="{c["paper"]}"/>')
-    b.append(paper_noise(c, H))
-
-    # registration marks: print-shop detail
-    for cx, cy in ((M - 26, 26), (W - M + 26, 26)):
-        b.append(hairline(cx - 7, cy, cx + 7, cy, c["faint"], 1, 0.5))
-        b.append(hairline(cx, cy - 7, cx, cy + 7, c["faint"], 1, 0.5))
-
-    # --- masthead strip ------------------------------------------------
-    b.append(f'<circle cx="{M + 3}" cy="40" r="3.4" fill="{c["good"]}">'
-             f'<animate attributeName="opacity" values="1;.3;1" dur="3.6s" '
-             f'repeatCount="indefinite"/></circle>')
-    b.append(mono(M + 14, 44, "AVAILABLE FOR WORK", 11.5, c["ink"],
-                  spacing=3.0, weight=500))
-    b.append(mono(M + 210, 44, "DELHI, IN \u00b7 28.61\u00b0N 77.20\u00b0E", 11.5,
-                  c["soft"], spacing=2.4))
-    b.append(mono(W - M, 44, f"{d['first'][:4]}\u2014{d['last'][:4]}", 11.5,
-                  c["soft"], anchor="end", spacing=2.6))
-    b.append(rule(M, 60, W - M, c["rule"], 1))
-
-    # --- the name -------------------------------------------------------
-    # Anton forced to the exact measure so it sits on the margin at any zoom.
-    b.append(
-        f'<text x="{M}" y="252" font-family="Anton" font-size="198" '
-        f'fill="{c["ink"]}" textLength="{W - 2 * M}" '
-        f'lengthAdjust="spacingAndGlyphs">MOHD HAROON</text>'
-    )
-
-    # --- deck ------------------------------------------------------------
-    deck = [
-        ("Product engineer. ", "I learned to code in Termux on an"),
-        ("", "Android phone, before I owned a laptop. Now I build"),
-        ("", "systems that have to survive real users."),
-    ]
-    for i, (kicker, line) in enumerate(deck):
-        y = 338 + i * 30
-        if kicker:
-            b.append(
-                f'<text x="{M}" y="{y}" font-family="DM Sans" font-size="21" '
-                f'font-weight="500" fill="{c["ink"]}">{esc(kicker)}'
-                f'<tspan fill="{c["soft"]}" font-weight="400">{esc(line)}</tspan>'
-                f"</text>"
-            )
-        else:
-            b.append(text(M, y, line, 21, c["soft"]))
-
-    # --- terminal card ----------------------------------------------------
-    cx0, cy0, cw, ch = 660, 286, W - M - 660, 168
-    card_bg = "#17160d" if key == "light" else "#0b0b0a"
-    card_fg = "#efe9d8"
-    card_dim = "#8d8674"
-    b.append(f'<rect x="{cx0}" y="{cy0}" width="{cw}" height="{ch}" rx="8" '
-             f'fill="{card_bg}" stroke="{c["rule"]}" stroke-width="1"/>')
-    b.append(mono(cx0 + 18, cy0 + 24, "TERMUX \u2014 80\u00d724", 11, card_dim,
-                  spacing=2.0))
-    b.append(mono(cx0 + cw - 18, cy0 + 24, "bash", 11, card_dim,
-                  anchor="end", spacing=2.0))
-    b.append(hairline(cx0 + 1, cy0 + 36, cx0 + cw - 1, cy0 + 36,
-                      "#3a352a" if key == "light" else "#2b2924", 1))
-    lines = [
-        ("$ ls ~/shipped", c["accent"], 0),
-        ("meowfi  prepzone  reqquest  contextlens  shotrunner", card_fg, 1),
-        ("$ uptime && status", c["accent"], 2),
-        (f"{d['span']}y \u00b7 {d['total']:,} commits \u00b7 open to work", card_fg, 3),
-    ]
-    for txt, col, i in lines:
-        b.append(mono(cx0 + 18, cy0 + 64 + i * 27, txt, 14, col, spacing=0.1))
-
-    # --- stats strip ------------------------------------------------------
-    b.append(rule(M, 456, W - M, c["rule"], 1))
-    stats = [
-        (f"{d['total']:,}", "CONTRIBUTIONS"),
-        (f"{d['active']:,}", "ACTIVE DAYS"),
-        (f"{d['repos']}", "PUBLIC REPOS"),
-        (d["first"][:4], "FIRST COMMIT"),
-    ]
-    col = (W - 2 * M) / len(stats)
-    for i, (n, label) in enumerate(stats):
-        x = M + i * col
-        b.append(text(x, 490, n, 30, c["ink"], "Anton", 400, "start", 0.6))
-        b.append(mono(x, 508, label, 12, c["soft"], spacing=2.0))
-        if i:
-            b.append(hairline(x - 30, 466, x - 30, 512, c["rule"], 1))
-
-    return (
-        f"cover-{key}.svg",
-        svg(H, "".join(b),
-            "Mohd Haroon \u2014 product engineer",
-            "Editorial masthead: the name in condensed display type, a one-paragraph "
-            "deck, a terminal card with the origin story, and a strip of "
-            f"{d['total']} contributions across {d['repos']} public repositories."),
-    )
-
-
-# --------------------------------------------------------------------------
 # record: 72 months of commits as a mirrored waveform
 # --------------------------------------------------------------------------
 
@@ -447,7 +347,7 @@ def main() -> int:
     d = load()
     ASSETS.mkdir(exist_ok=True)
     for key, c in THEMES.items():
-        for fn in (cover, record):
+        for fn in (record,):
             name, out = fn(c, d, key)
             (ASSETS / name).write_text(out)
             print(f"{name:18s} {len(out) / 1024:7.1f} KB")
