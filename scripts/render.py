@@ -29,7 +29,7 @@ W = 1200
 
 THEMES = {
     "light": {
-        "paper": "#f7f5ee",
+        "paper": "#f5f1e6",
         "ink": "#17160d",
         "soft": "#6f6857",
         "faint": "#8b8474",
@@ -38,7 +38,7 @@ THEMES = {
         "good": "#1f8a4c",
     },
     "dark": {
-        "paper": "#191917",
+        "paper": "#0d0c0b",
         "ink": "#f2efe6",
         "soft": "#a9a395",
         "faint": "#85806f",
@@ -174,7 +174,7 @@ def paper_noise(c: dict, height: int) -> str:
 # --------------------------------------------------------------------------
 
 
-# record: 72 months of commits as a mirrored waveform
+# record: 60 months of commits as a mirrored waveform
 # --------------------------------------------------------------------------
 
 
@@ -203,7 +203,7 @@ MILESTONES = [
 
 
 def record(c: dict, d: dict, theme: str) -> tuple[str, str]:
-    H = 456
+    H = 420
     M = 56
     plot_top = 152
     axis = 262
@@ -221,11 +221,11 @@ def record(c: dict, d: dict, theme: str) -> tuple[str, str]:
     # --- header -----------------------------------------------------------
     b.append(f'<rect x="{M}" y="38" width="10" height="10" fill="{c["accent"]}"/>')
     b.append(mono(M + 19, 48, f"FIG. 01 \u00b7 THE RECORD \u00b7 "
-                  f"{d['n_months']} MONTHS, ONE BAR EACH", 11.5, c["soft"],
+                  f"{d['n_months']} MONTHS, ONE BAR EACH", 12.5, c["soft"],
                   spacing=2.6))
     b.append(text(W - M, 56, f"{d['total']:,}", 36, c["ink"], "Anton", 400, "end", 0.4))
     b.append(mono(W - M, 71, "CONTRIBUTIONS SINCE "
-                  + d["first"][:7].replace("-", "/"), 10.5, c["soft"],
+                  + d["first"][:7].replace("-", "/"), 11.5, c["soft"],
                   anchor="end", spacing=2.4))
     b.append(rule(M, 86, W - M, c["rule"], 1))
 
@@ -237,8 +237,8 @@ def record(c: dict, d: dict, theme: str) -> tuple[str, str]:
         if key.endswith("-01") and key != d["months"][0][0]:
             x = M + i * step
             b.append(hairline(x, plot_top - 6, x, axis + amp + 18, c["rule"], 1, 0.7))
-            b.append(mono(x + 4, axis + amp + 38, key[:4], 12, c["soft"], spacing=1.8))
-    b.append(mono(M + 2, axis + amp + 38, d["months"][0][0][:4], 12, c["soft"],
+            b.append(mono(x + 4, axis + amp + 38, key[:4], 13, c["soft"], spacing=1.8))
+    b.append(mono(M + 2, axis + amp + 38, d["months"][0][0][:4], 13, c["soft"],
                   spacing=1.8))
 
     # --- bars and envelope --------------------------------------------------
@@ -271,7 +271,7 @@ def record(c: dict, d: dict, theme: str) -> tuple[str, str]:
         b.append(mono(cx, 334, name, 12, c["ink"], anchor="middle", spacing=1.8))
         b.append(mono(cx, 346,
                       dt.datetime.strptime(date, "%Y-%m").strftime("%b %Y").upper(),
-                      11, c["faint"], anchor="middle", spacing=1.8))
+                      12, c["faint"], anchor="middle", spacing=1.8))
 
     # --- peak callout ---------------------------------------------------------
     pi = max(range(n), key=lambda i: d["months"][i][1])
@@ -285,20 +285,13 @@ def record(c: dict, d: dict, theme: str) -> tuple[str, str]:
              f'<animate attributeName="opacity" values=".5;0;.5" dur="4s" '
              f'repeatCount="indefinite"/></circle>')
     b.append(hairline(px + 7, py + 6, px + 26, py + 16, c["accent"], 1, 0.5, "2 3"))
-    b.append(mono(px + 32, py + 16, "PEAK", 10.5, c["accent"], spacing=2.2))
+    b.append(mono(px + 32, py + 16, "PEAK", 11.5, c["accent"], spacing=2.2))
     b.append(mono(px + 32, py + 34, f"{val} \u00b7 {month}", 12, c["ink"], spacing=1.2))
 
     # --- closing dot ------------------------------------------------------------
     lx, ly = pts_top[-1]
     b.append(f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="3" fill="{c["ink"]}"/>')
-    b.append(mono(lx, ly + 24, "NOW", 11, c["ink"], anchor="end", spacing=2.0))
-
-    # --- caption -----------------------------------------------------------------
-    b.append(rule(M, 410, W - M, c["rule"], 1))
-    b.append(mono(M, 431, "MONTHLY CONTRIBUTIONS \u00b7 SOURCE: GITHUB GRAPHQL \u00b7 "
-                          f"DRAWN {d['last'].upper()}", 11, c["faint"], spacing=1.8))
-    b.append(mono(W - M, 431, "NO THIRD-PARTY WIDGETS", 11, c["faint"],
-                  anchor="end", spacing=2.0))
+    b.append(mono(lx, ly + 24, "NOW", 12, c["ink"], anchor="end", spacing=2.0))
 
     return (
         f"record-{theme}.svg",

@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HaroonSaifi17/HaroonSaifi17/main/assets/cover-dark.webp?v=2">
-  <img width="1200" alt="Cover: a black vinyl record, its grooves cut from 60 months of contributions, beside the line “Hand me the ambiguous problem.” Set in Anton and JetBrains Mono. Label reads Mohd Haroon, 2021—2026. Footer: 1,205 contributions, open to work." src="https://raw.githubusercontent.com/HaroonSaifi17/HaroonSaifi17/main/assets/cover-light.webp?v=2">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HaroonSaifi17/HaroonSaifi17/main/assets/cover-dark.webp">
+  <img width="1200" alt="Cover: a black vinyl record, its grooves cut from 60 months of contributions, beside the line “Hand me the ambiguous problem.” Set in Anton and JetBrains Mono. Label reads Mohd Haroon, 2021—2026. Footer: 1,205 contributions, open to work." src="https://raw.githubusercontent.com/HaroonSaifi17/HaroonSaifi17/main/assets/cover-light.webp">
 </picture>
 
 <picture>
