@@ -32,7 +32,7 @@ THEMES = {
         "paper": "#f7f5ee",
         "ink": "#17160d",
         "soft": "#6f6857",
-        "faint": "#a9a294",
+        "faint": "#8b8474",
         "rule": "#ddd7c5",
         "accent": "#ff5100",
         "good": "#1f8a4c",
@@ -41,7 +41,7 @@ THEMES = {
         "paper": "#191917",
         "ink": "#f2efe6",
         "soft": "#a9a395",
-        "faint": "#6d685c",
+        "faint": "#85806f",
         "rule": "#35332c",
         "accent": "#ff6a2b",
         "good": "#4ec98a",
@@ -211,7 +211,7 @@ def cover(c: dict, d: dict, key: str) -> tuple[str, str]:
         ("", "systems that have to survive real users."),
     ]
     for i, (kicker, line) in enumerate(deck):
-        y = 332 + i * 30
+        y = 338 + i * 30
         if kicker:
             b.append(
                 f'<text x="{M}" y="{y}" font-family="DM Sans" font-size="21" '
