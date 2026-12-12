@@ -190,10 +190,10 @@ def cover(c: dict, d: dict, key: str) -> tuple[str, str]:
              f'repeatCount="indefinite"/></circle>')
     b.append(mono(M + 14, 44, "AVAILABLE FOR WORK", 11.5, c["ink"],
                   spacing=3.0, weight=500))
-    b.append(mono(M + 210, 44, "FIELD NOTES 2021\u20132026", 11.5, c["soft"],
-                  spacing=2.8))
-    b.append(mono(W - M, 44, f"DELHI, IN \u00b7 {d['last'][:7].upper()}",
-                  11.5, c["soft"], anchor="end", spacing=2.6))
+    b.append(mono(M + 210, 44, "DELHI, IN \u00b7 28.61\u00b0N 77.20\u00b0E", 11.5,
+                  c["soft"], spacing=2.4))
+    b.append(mono(W - M, 44, f"{d['first'][:4]}\u2014{d['last'][:4]}", 11.5,
+                  c["soft"], anchor="end", spacing=2.6))
     b.append(rule(M, 60, W - M, c["rule"], 1))
 
     # --- the name -------------------------------------------------------

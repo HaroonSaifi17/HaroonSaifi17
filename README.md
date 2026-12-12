@@ -39,7 +39,7 @@ Ten stages from topic to finished video: fork-join TTS and visual branches, word
 
 `2026` `Python` `FFmpeg` `Playwright` — [live](https://shotrunner.haroonsaifi.dev)
 
-## Stack
+## Bench
 
 ```
 ~/stack
@@ -51,14 +51,14 @@ Ten stages from topic to finished video: fork-join TTS and visual branches, word
 └── machine    Arch Linux · Neovim · Docker · Nginx
 ```
 
-## Writing
+## Field notes
 
 - `2026-05` **[Stop suffocating your AI agents: the context overload trap](https://www.haroonsaifi.dev/blog/you-are-using-ai-agents-wrong)**
 - `2026-05` **[I wrote code by hand. Then AI got too good to ignore.](https://www.haroonsaifi.dev/blog/i-wrote-code-by-hand-then-ai-got-too-good-to-ignore)**
 - `2026-01` **[How I learned coding: from an Android phone to an internship](https://www.haroonsaifi.dev/blog/how-i-start-my-journey)**
 - `2025-07` **[Cursor is cool, but I'm sticking with Neovim](https://www.haroonsaifi.dev/blog/my-neovim-journey)**
 
-## Contact
+## Elsewhere
 
 [haroonsaifi.dev](https://www.haroonsaifi.dev) · [email](mailto:haroondev2@gmail.com) · [cv](./about/resume.md) · [linkedin](https://linkedin.com/in/haroonsaifi17) · [x](https://x.com/HaroonSaifi17_) · [leetcode](https://leetcode.com/u/HaroonSaifi17/)
 
