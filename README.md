@@ -16,13 +16,4 @@
   <img width="1200" alt="Index plate: five systems — MeowFi, PrepZone, ReqQuest, ContextLens, ShotRunner — with a one-line description, year and address for each, and the bench of languages, surfaces, servers, data stores, chain tooling and machine setup." src="https://raw.githubusercontent.com/HaroonSaifi17/HaroonSaifi17/main/assets/work-light.svg">
 </picture>
 
-<sub>[MeowFi case study](https://www.haroonsaifi.dev/case-studies/meowfi-dapp) · [PrepZone](https://prepzone.haroonsaifi.dev) · [ReqQuest](https://reqquest.haroonsaifi.dev) · [ContextLens](https://context-lens.haroonsaifi.dev) · [ShotRunner](https://shotrunner.haroonsaifi.dev)</sub>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HaroonSaifi17/HaroonSaifi17/main/assets/notes-dark.svg">
-  <img width="1200" alt="Field notes plate: four posts — the AI context overload trap, writing code by hand then with AI, learning to code on an Android phone, and sticking with Neovim — plus a colophon." src="https://raw.githubusercontent.com/HaroonSaifi17/HaroonSaifi17/main/assets/notes-light.svg">
-</picture>
-
-<sub>[The context overload trap](https://www.haroonsaifi.dev/blog/you-are-using-ai-agents-wrong) · [Hand code, then AI](https://www.haroonsaifi.dev/blog/i-wrote-code-by-hand-then-ai-got-too-good-to-ignore) · [From an Android phone](https://www.haroonsaifi.dev/blog/how-i-start-my-journey) · [Neovim](https://www.haroonsaifi.dev/blog/my-neovim-journey)</sub>
-
 [haroonsaifi.dev](https://www.haroonsaifi.dev) · [email](mailto:haroondev2@gmail.com) · [cv](./about/resume.md) · [linkedin](https://linkedin.com/in/haroonsaifi17) · [x](https://x.com/HaroonSaifi17_) · [leetcode](https://leetcode.com/u/HaroonSaifi17/)
