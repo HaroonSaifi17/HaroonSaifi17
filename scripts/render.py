@@ -5,7 +5,7 @@ Every number in the SVG comes from data/activity.txt (one "YYYY-MM-DD count"
 line per day, pulled from the GitHub GraphQL contribution calendar). Nothing is
 fetched at render time, so a rebuild is reproducible from the repo alone.
 
-    python3 scripts/render.py
+    uv run --no-project scripts/render.py
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ import datetime as dt
 import json
 import pathlib
 import sys
+from xml.etree import ElementTree
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "activity.txt"
@@ -432,11 +433,13 @@ def main() -> int:
     for key, c in THEMES.items():
         for fn in (record,):
             name, out = fn(c, d, key)
-            (ASSETS / name).write_text(out)
+            ElementTree.fromstring(out)  # Reject invalid SVG before replacing an asset.
+            (ASSETS / name).write_text(out, encoding="utf-8")
             print(f"{name:18s} {len(out) / 1024:7.1f} KB")
         for fn in (work_plate, notes_plate):
             name, out = fn(c, d, key)
-            (ASSETS / name).write_text(out)
+            ElementTree.fromstring(out)  # Reject invalid SVG before replacing an asset.
+            (ASSETS / name).write_text(out, encoding="utf-8")
             print(f"{name:18s} {len(out) / 1024:7.1f} KB")
     return 0
 

@@ -17,3 +17,13 @@
 </picture>
 
 [haroonsaifi.dev](https://www.haroonsaifi.dev) · [email](mailto:haroondev2@gmail.com) · [cv](./about/resume.md) · [linkedin](https://linkedin.com/in/haroonsaifi17) · [x](https://x.com/HaroonSaifi17_) · [leetcode](https://leetcode.com/u/HaroonSaifi17/)
+
+<details>
+<summary>Rebuild the profile artwork</summary>
+
+Run `uv run --no-project scripts/render.py` from the repository root.
+The script uses Python’s standard library, the bundled fonts and the contribution
+snapshot in [data/activity.txt](data/activity.txt). It validates and writes the
+light and dark SVG plates in `assets/`. The WebP covers are separate renders.
+
+</details>
